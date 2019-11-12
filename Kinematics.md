@@ -1,24 +1,24 @@
-Kinematics
+# Forward Kinematics
 
-The forward kinematics were computed using the product of exponentials method.  For more information on this method, see these links:
-* https://en.wikipedia.org/wiki/Product_of_exponentials_formula
-* https://www.youtube.com/watch?v=hE_Duih_7JE
-* https://www.youtube.com/watch?v=27jUrkFdyks
+Each finger was considered a 3-DOF serial link manipulator consisting of three purely rotational joints.  The forward kinematics were computed using the Product of Exponentials method.  I highly recommend the free Modern Robotics textbook and lecture series by Kevin Lynch and Frank Park to gain a deeper understanding of this method:
+http://hades.mech.northwestern.edu/index.php/Modern_Robotics
 
-The zero configuration was defined as:
+The first step is to define a zero configuration for the finger.  We than chose to define the finger spatial frame at the the base of the first servo and the end effector body frame at the tip of the claw.
 
 <p align="center">
-<img src="http://drive.google.com/uc?export=view&id=1xlK_7t8ClyvEaji2eZX0tNH2Up4EkZyg" width="400"
+<img src="http://drive.google.com/uc?export=view&id=1SO4lnLNqwQRwwoDQq-cOHLyuBMMgBOyv" width="400"
 </p>
 
-The corresponding pose of the endpoint (tip of the claw) in the zero configuration is represented in matrix form as:
+Note that both xs and xb are positive in the direction out of the page.
+ 
+The corresponding pose of the body frame in the zero configuration is represented in matrix form as:
 
     Tsb0 = np.array([[1,0,0,0],
                      [0,1,0,35.7],
                      [0,0,1,202.9],
                      [0,0,0,1]])
 
-Rotation axis vector (w) and a point on the line of the rotation axis vector (p) when the finger is in the zero configuration are than found using the following.
+The next step is to define screw axes for each of the three rotational joints.  Each screw axis is a 6 parameter vector consisting of a rotational component and a linear component.  The rotational component (w) makes up the first 3 parameters and is defined as a unit vector in the direction of rotation.  The linear component makes up the last 3 parameters and is defined as the linear velocity of the spatial frame undergoing a rotation of 1 rad/s along the rotation axis w.  This can also be calculated using the formula: v = -w x q, where q is any point on the axis of rotation.
 
     w1 = np.array([0, -1, 0]).reshape(3,1)
     p1 = np.array([0, 0, 43.1]).reshape(3,1)
