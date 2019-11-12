@@ -1,5 +1,6 @@
 # Forward Kinematics
 
+## Finger
 Each finger was considered a 3-DOF serial link manipulator consisting of three purely rotational joints.  The forward kinematics were computed using the Product of Exponentials method.  I highly recommend the free Modern Robotics textbook and lecture series by Kevin Lynch and Frank Park to gain a deeper understanding of this method:
 http://hades.mech.northwestern.edu/index.php/Modern_Robotics
 
@@ -53,3 +54,4 @@ Finally, given rotations of all three joints, the forward kinematics solution of
         Tsb = eX1@eX2@eX3@Tsb0
         return Tsb
 
+## Hand
