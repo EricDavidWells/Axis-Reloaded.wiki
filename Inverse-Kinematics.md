@@ -14,3 +14,5 @@ The inverse kinematics can than be calculated using the following function:
         itheta = root(ikine_err, guess, args=posDesired, tol=0.001)
         return itheta.x, itheta.fun
 
+where fkine() is the function that computes the position of the end effector coordinate frames origin as discussed earlier.  Note that to solve for inverse kinematics in the hand spatial coordinate frame, the fkine() function should be updated to reflect the translation between finger and hand spatial coordinate frames.
+
