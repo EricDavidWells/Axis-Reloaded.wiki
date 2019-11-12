@@ -90,4 +90,4 @@ Each finger is placed equally around a circle of radius 69mm.  The orientation o
         Tas = T2@T1
         return Tas
 
-Note that the angle in the Tasgen function is measured counter clockwise from the positive y-axis to the angle of the finger spatial frame.
+Note that the angle in the Tasgen function is measured counter clockwise from the positive y-axis to the angle of the finger spatial frame.  Now the forward kinematics for any joint angles can be calculated by pre-multiplying the finger spatial frame forward kinematics solution with the corresponding Tas transformation.  For more details see the "Hand" class in the "Motion Controller.py" file.
