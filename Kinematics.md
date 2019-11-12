@@ -29,8 +29,27 @@ The next step is to define screw axes for each of the three rotational joints.  
 
 Using these values a twist coordinate can be generated for each joint using the following function.
 
-    def twistGen(self, w, p):
-        twist = np.vstack((self.w1, np.cross(-self.w1.reshape(1,3), self.p1.reshape(1,3)).reshape(3,1)))
+    def twistGen(w, p):
+        twist = np.vstack((w1, np.cross(-w1.reshape(1,3), p1.reshape(1,3)).reshape(3,1)))
         return twist
 
+To calculate the transformation resulting from any joint rotation, the exponential of the twist for each joint must be calculated.  This can be done using the following function.
+
+    def twistExpGen(twist, theta):
+        w = twist[0:3]
+        v = twist[3:6]
+        eS = np.eye(3) + skew(w) * sin(theta) + skew(w) @ skew(w) * (1 - cos(theta))
+        G = np.eye(3) * theta + skew(w) * (1 - cos(theta)) + skew(w) @ skew(w) * (theta - sin(theta))
+        temp = np.hstack((eS, G @ v))
+        eX = np.vstack((temp, [0, 0, 0, 1]))
+        return eX
+
+Finally, given rotations of all three joints, the forward kinematics solution of the body frame can be calculated using the following function:
+
+    def Tsbgen(theta):
+        eX1 = twistExpGen(twist1, theta[0])
+        eX2 = twistExpGen(twist2, theta[1])
+        eX3 = twistExpGen(twist3, theta[2])
+        Tsb = eX1@eX2@eX3@Tsb0
+        return Tsb
 
