@@ -31,7 +31,7 @@ The next step is to define screw axes for each of the three rotational joints.  
 Using these values a twist coordinate can be generated for each joint using the following function.
 
     def twistGen(w, p):
-        twist = np.vstack((w1, np.cross(-w1.reshape(1,3), p1.reshape(1,3)).reshape(3,1)))
+        twist = np.vstack((w, np.cross(-w.reshape(1,3), p.reshape(1,3)).reshape(3,1)))
         return twist
 
 To calculate the transformation resulting from any joint rotation, the exponential of the twist for each joint must be calculated.  This can be done using the following function.
@@ -64,6 +64,30 @@ The forward kinematics discussed previously obtains solutions in the finger spat
 <img src="http://drive.google.com/uc?export=view&id=1rYCYyDFQ9QQ8Es2pVESoAT0oThR-0E88" width="400"
 </p>
 
-Each finger is placed equally around a circle of radius 69mm.  The orientation of each finger spatial frame can be obtained by rotating the hand spatial frame along the z-axis and translating in the newly obtained y direction.
+Each finger is placed equally around a circle of radius 69mm.  The orientation of each finger spatial frame can be obtained by first translating the hand spatial frame along the y axis followed by a rotation around the z-axis.  This can be calculated using the following two functions:
 
-This allows us to plan continuous trajectories in the hand spatial frame.  
+    def Rgamma(gamma):
+        R = np.array([[cos(gamma), -sin(gamma), 0],
+                      [sin(gamma),   cos(gamma), 0],
+                      [0,            0,          1]])
+        return R
+
+    def Tasgen(r, fingernum, fangle):
+
+        # Translate by r in the z direction
+        R1 = Rgamma(0)
+        p1 = np.array([0, r, 0]).reshape(3, 1)
+        T1 = np.hstack((R1, p1))
+        T1 = np.vstack((T1, [0, 0, 0, 1]))
+
+        # Rotate by angle of finger around z axis
+        R2 = Rgamma(fangle)
+        p2 = np.array([0, 0, 0]).reshape(3, 1)
+        T2 = np.hstack((R2, p2))
+        T2 = np.vstack((T2, [0, 0, 0, 1]))
+        
+        # Combine
+        Tas = T2@T1
+        return Tas
+
+Note that the angle in the Tasgen function is measured counter clockwise from the positive y-axis to the angle of the finger spatial frame.
