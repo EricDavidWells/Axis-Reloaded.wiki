@@ -54,8 +54,14 @@ Finally, given rotations of all three joints, the forward kinematics solution of
         Tsb = eX1@eX2@eX3@Tsb0
         return Tsb
 
-These functions are the base of the Product of Exponentials forward kinematics solution, and can be generalized to any serial link manipulator with proper choice of the zero configuration and screw axis definitions.  See the "Finger" class in the "Motion Controller.py" file for the code. 
+Finally a function is written to obtain only the position of the body frame origin.
 
+   def fkine(theta):
+        Tsb = Tsbgen(theta)
+        pos = Tsb[0:3, 3]
+        return pos
+
+These functions are the base of the Product of Exponentials forward kinematics solution, and can be generalized to any serial link manipulator with proper choice of the zero configuration and screw axis definitions.  See the "Finger" class in the "Motion Controller.py" file for the code. 
 ## Hand
 
 The forward kinematics discussed previously obtains solutions in the finger spatial frame coordinates.  However, oftentimes we care about representing points in the entire hand spatial frame coordinates.  For example, trajectories for all five fingers are generated in the hand spatial frame.  The forward kinematics developed earlier for an individual finger needs to be modified to account for its orientation relative to the hand spatial frame.  The hand spatial frame was defined as shown:
