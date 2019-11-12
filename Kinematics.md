@@ -60,4 +60,10 @@ These functions are the base of the Product of Exponentials forward kinematics s
 
 The forward kinematics discussed previously obtains solutions in the finger spatial frame coordinates.  However, oftentimes we care about representing points in the entire hand spatial frame coordinates.  For example, trajectories for all five fingers are generated in the hand spatial frame.  The forward kinematics developed earlier for an individual finger needs to be modified to account for its orientation relative to the hand spatial frame.  The hand spatial frame was defined as shown:
 
+<p align="center">
+<img src="http://drive.google.com/uc?export=view&id=1rYCYyDFQ9QQ8Es2pVESoAT0oThR-0E88" width="400"
+</p>
+
+Each finger is placed equally around a circle of radius 69mm.  The orientation of each finger spatial frame can be obtained by rotating the hand spatial frame along the z-axis and translating in the newly obtained y direction.
+
 This allows us to plan continuous trajectories in the hand spatial frame.  
